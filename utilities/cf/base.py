@@ -53,8 +53,8 @@ class BaseRecommender(ABC):
 
         return pd.DataFrame({
             "item_id": top_ids,
-            "title": title_map.loc[top_ids].values,
-            "predicted_rating": scores[top_indices],
+            "title": [title_map.get(iid, "Unknown") for iid in top_ids],
+            "predicted_rating": np.round(scores[top_indices],2)
         })
 
     
